@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salma's Authentic Lebanese Cuisine</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&amp;family=Jost:wght@300;400;500&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8D5A3;
+    --cream: #FAF6EE;
+    --dark: #1A1208;
+    --cedar: #6B3A2A;
+    --sage: #7A8C6E;
+    --lagoon: #2D5A6B;
+    --warm-grey: #8A7F74;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--dark);
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 1.4rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    background: linear-gradient(180deg, rgba(26,18,8,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(2px);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 600; letter-spacing: 0.08em;
+    color: var(--gold);
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--cream); text-decoration: none; font-weight: 400;
+    opacity: 0.8; transition: opacity 0.3s, color 0.3s;
+  }
+  .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+  /* ── HERO ── */
+  #hero {
+    height: 100vh; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse at 70% 50%, rgba(45,90,107,0.35) 0%, transparent 60%),
+      radial-gradient(ellipse at 20% 80%, rgba(107,58,42,0.3) 0%, transparent 50%),
+      linear-gradient(160deg, #1A1208 0%, #2A1A0A 40%, #1A1208 100%);
+  }
+  /* Decorative arabesque pattern overlay */
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 5 C55 5 70 20 70 40 C70 60 55 75 40 75 C25 75 10 60 10 40 C10 20 25 5 40 5Z M40 15 C50 15 60 25 60 40 C60 55 50 65 40 65 C30 65 20 55 20 40 C20 25 30 15 40 15Z' fill='none' stroke='%23C9A84C' stroke-width='1'/%3E%3Ccircle cx='40' cy='40' r='5' fill='%23C9A84C'/%3E%3C/svg%3E");
+  }
+
+  .hero-content {
+    position: relative; text-align: center;
+    animation: heroFadeUp 1.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .hero-eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold); font-weight: 400; margin-bottom: 1.5rem;
+    opacity: 0; animation: heroFadeUp 1.2s 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300; line-height: 1.05; letter-spacing: -0.01em;
+    margin-bottom: 0.3rem;
+    opacity: 0; animation: heroFadeUp 1.2s 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.3rem, 3vw, 2.2rem);
+    font-weight: 300; font-style: italic; color: var(--gold-light);
+    margin-bottom: 2.5rem; letter-spacing: 0.05em;
+    opacity: 0; animation: heroFadeUp 1.2s 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .hero-meta {
+    font-size: 0.75rem; letter-spacing: 0.2em; color: var(--warm-grey);
+    margin-bottom: 3rem; text-transform: uppercase;
+    opacity: 0; animation: heroFadeUp 1.2s 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .hero-meta span { color: var(--gold); margin: 0 0.6rem; }
+  .hero-cta {
+    display: inline-block; padding: 1rem 3rem;
+    border: 1px solid var(--gold); color: var(--gold);
+    font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase;
+    text-decoration: none; font-family: 'Jost', sans-serif; font-weight: 400;
+    transition: background 0.4s, color 0.4s;
+    opacity: 0; animation: heroFadeUp 1.2s 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .hero-cta:hover { background: var(--gold); color: var(--dark); }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+    color: var(--warm-grey); font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    opacity: 0; animation: heroFadeUp 1.2s 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .scroll-line {
+    width: 1px; height: 50px; background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes heroFadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(1.2); }
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 7rem 3rem; }
+  .section-label {
+    font-size: 0.68rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.2rem; font-weight: 400;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 300; line-height: 1.1;
+  }
+  .section-title em { font-style: italic; color: var(--gold); }
+  .divider {
+    width: 60px; height: 1px; background: var(--gold);
+    margin: 2rem 0;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: linear-gradient(135deg, #1F1508 0%, #2A1A0A 50%, #1A1208 100%);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center;
+    max-width: 1300px; margin: 0 auto;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-img-frame {
+    width: 100%; aspect-ratio: 4/5;
+    background: linear-gradient(145deg, var(--lagoon) 0%, var(--cedar) 100%);
+    position: relative; overflow: hidden;
+  }
+  .about-img-frame::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 2 L58 16 L58 44 L30 58 L2 44 L2 16Z' fill='none' stroke='rgba(201,168,76,0.2)' stroke-width='1'/%3E%3C/svg%3E") repeat;
+  }
+  .about-img-label {
+    position: absolute; bottom: -1px; left: -1px; right: 0;
+    background: var(--gold);
+    padding: 1.2rem 2rem;
+    color: var(--dark);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; font-style: italic; font-weight: 400;
+  }
+  .about-img-ornament {
+    position: absolute; top: -20px; right: -20px;
+    width: 80px; height: 80px;
+    border: 1px solid var(--gold); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8rem; text-align: center; line-height: 1.3;
+    color: var(--gold); letter-spacing: 0.05em;
+    background: var(--dark);
+  }
+  .about-body { color: rgba(250,246,238,0.75); font-weight: 300; line-height: 1.85; font-size: 1rem; }
+  .about-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2rem; margin-top: 3rem; padding-top: 3rem;
+    border-top: 1px solid rgba(201,168,76,0.2);
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem; font-weight: 300; color: var(--gold);
+    display: block; line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.68rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--warm-grey); margin-top: 0.4rem;
+  }
+
+  /* ── AMBIANCE ── */
+  #ambiance {
+    background: var(--dark); text-align: center;
+  }
+  .ambiance-inner { max-width: 1200px; margin: 0 auto; }
+  .ambiance-inner .section-title { margin-bottom: 1rem; }
+  .ambiance-inner .divider { margin: 2rem auto; }
+  .ambiance-inner p {
+    color: rgba(250,246,238,0.6); font-weight: 300;
+    max-width: 620px; margin: 0 auto 4rem; line-height: 1.8;
+  }
+  .ambiance-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: auto auto; gap: 1.5rem;
+  }
+  .amb-card {
+    position: relative; overflow: hidden;
+    display: flex; align-items: flex-end;
+    padding: 2rem;
+  }
+  .amb-card:first-child { grid-row: 1 / 3; min-height: 520px; }
+  .amb-card:not(:first-child) { min-height: 240px; }
+  .amb-bg {
+    position: absolute; inset: 0;
+    transition: transform 0.6s ease;
+  }
+  .amb-card:hover .amb-bg { transform: scale(1.05); }
+  .amb-bg-1 { background: linear-gradient(135deg, #2D5A6B 0%, #1A3A45 50%, #6B3A2A 100%); }
+  .amb-bg-2 { background: linear-gradient(160deg, #4A6741 0%, #2D4A28 100%); }
+  .amb-bg-3 { background: linear-gradient(160deg, #6B3A2A 0%, #3D1F15 100%); }
+  .amb-bg-4 { background: linear-gradient(160deg, #2D5A6B 0%, #1A3040 100%); }
+  .amb-bg-5 { background: linear-gradient(160deg, #5A4520 0%, #2A1A08 100%); }
+  .amb-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(26,18,8,0.8) 0%, transparent 60%);
+  }
+  .amb-icon {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    font-size: 3.5rem; opacity: 0.15;
+  }
+  .amb-card:first-child .amb-icon { font-size: 6rem; }
+  .amb-label {
+    position: relative; z-index: 2;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 300; font-style: italic;
+  }
+  .amb-card:first-child .amb-label { font-size: 2rem; }
+
+  /* ── MENU ── */
+  #menu {
+    background: linear-gradient(160deg, #1F1508, #1A1208, #0F0C08);
+    max-width: 1300px; margin: 0 auto;
+  }
+  .menu-header { margin-bottom: 4rem; }
+  .menu-tabs {
+    display: flex; gap: 0; margin-bottom: 3rem;
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .menu-tab {
+    padding: 0.8rem 2rem; font-size: 0.72rem; letter-spacing: 0.2em;
+    text-transform: uppercase; cursor: pointer; border: none;
+    background: transparent; color: var(--warm-grey);
+    font-family: 'Jost', sans-serif; font-weight: 400;
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+    transition: color 0.3s, border-color 0.3s;
+  }
+  .menu-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+  .menu-tab:hover { color: var(--gold-light); }
+
+  .menu-panel { display: none; }
+  .menu-panel.active { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+  .menu-item {
+    padding: 1.8rem 2rem; border: 1px solid rgba(201,168,76,0.1);
+    background: rgba(201,168,76,0.03);
+    transition: border-color 0.3s, background 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .menu-item::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 3px; height: 0; background: var(--gold);
+    transition: height 0.4s ease;
+  }
+  .menu-item:hover { border-color: rgba(201,168,76,0.35); background: rgba(201,168,76,0.06); }
+  .menu-item:hover::before { height: 100%; }
+  .menu-item-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.6rem; }
+  .menu-item-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 400;
+  }
+  .menu-item-price {
+    font-size: 0.85rem; color: var(--gold); font-weight: 400; letter-spacing: 0.05em;
+  }
+  .menu-item-desc { font-size: 0.82rem; color: rgba(250,246,238,0.5); line-height: 1.6; font-weight: 300; }
+  .menu-item-tag {
+    display: inline-block; margin-top: 0.8rem;
+    font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 0.25rem 0.7rem; border: 1px solid rgba(201,168,76,0.3);
+    color: var(--gold); font-weight: 400;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience {
+    background: var(--dark); text-align: center;
+  }
+  .experience-inner { max-width: 1100px; margin: 0 auto; }
+  .experience-inner .divider { margin: 2rem auto; }
+  .experience-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 3rem; margin-top: 4rem;
+  }
+  .exp-item {
+    padding: 2.5rem 2rem;
+    border: 1px solid rgba(201,168,76,0.1);
+    position: relative; overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .exp-item::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    transform: scaleX(0); transition: transform 0.4s ease;
+  }
+  .exp-item:hover { border-color: rgba(201,168,76,0.3); }
+  .exp-item:hover::after { transform: scaleX(1); }
+  .exp-icon { font-size: 2.5rem; margin-bottom: 1.5rem; display: block; }
+  .exp-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem; font-weight: 300; margin-bottom: 1rem;
+  }
+  .exp-body { font-size: 0.85rem; color: rgba(250,246,238,0.55); line-height: 1.8; font-weight: 300; }
+
+  /* ── REVIEWS ── */
+  #reviews {
+    background: linear-gradient(160deg, #1A1208, #0F0C08);
+  }
+  .reviews-inner { max-width: 1200px; margin: 0 auto; }
+  .reviews-header { text-align: center; margin-bottom: 4rem; }
+  .reviews-header .divider { margin: 2rem auto; }
+  .stars { color: var(--gold); font-size: 1.3rem; letter-spacing: 0.1em; margin-bottom: 0.8rem; }
+  .rating-big {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem; font-weight: 300; color: var(--gold); line-height: 1;
+  }
+  .rating-label { font-size: 0.72rem; letter-spacing: 0.2em; color: var(--warm-grey); text-transform: uppercase; }
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .review-card {
+    padding: 2.2rem; border: 1px solid rgba(201,168,76,0.12);
+    background: rgba(201,168,76,0.02);
+    position: relative;
+  }
+  .review-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem; color: var(--gold); opacity: 0.3;
+    line-height: 0.6; margin-bottom: 1rem;
+  }
+  .review-text {
+    font-size: 0.88rem; line-height: 1.8;
+    color: rgba(250,246,238,0.7); font-weight: 300;
+    font-style: italic; font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; margin-bottom: 1.5rem;
+  }
+  .review-author { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); }
+  .review-stars { color: var(--gold); font-size: 0.8rem; margin-bottom: 0.5rem; }
+
+  /* ── VISIT ── */
+  #visit {
+    background: var(--dark); display: grid;
+    grid-template-columns: 1fr 1fr; max-width: 1300px; margin: 0 auto;
+    gap: 6rem; align-items: center;
+  }
+
+  .visit-map-placeholder {
+    aspect-ratio: 1; background: linear-gradient(145deg, var(--lagoon) 0%, #1A2D35 100%);
+    position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
+  }
+  .visit-map-placeholder::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='1' fill='rgba(201,168,76,0.3)'/%3E%3C/svg%3E") repeat;
+  }
+  .map-label { position: relative; text-align: center; }
+  .map-pin { font-size: 3rem; display: block; margin-bottom: 1rem; }
+  .map-text { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-style: italic; color: var(--gold-light); }
+  .info-block { margin-bottom: 2.5rem; }
+  .info-block-title {
+    font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 0.8rem; font-weight: 400;
+  }
+  .info-block-content {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem; font-weight: 300; line-height: 1.7;
+    color: rgba(250,246,238,0.8);
+  }
+  .reserve-btn {
+    display: inline-block; padding: 1rem 3rem;
+    background: var(--gold); color: var(--dark);
+    font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase;
+    text-decoration: none; font-family: 'Jost', sans-serif; font-weight: 500;
+    margin-top: 1.5rem; transition: background 0.3s, transform 0.3s;
+  }
+  .reserve-btn:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: #0F0C08;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; color: var(--gold); font-weight: 400;
+  }
+  .footer-copy {
+    font-size: 0.68rem; letter-spacing: 0.15em; color: var(--warm-grey); text-align: center;
+  }
+  .footer-credit {
+    font-size: 0.68rem; letter-spacing: 0.12em; color: var(--warm-grey); text-align: right;
+  }
+  .footer-credit strong { color: var(--gold); }
+
+  /* ── SCROLL REVEAL ── */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.15s; }
+  .reveal-delay-2 { transition-delay: 0.3s; }
+  .reveal-delay-3 { transition-delay: 0.45s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    #about, #visit { grid-template-columns: 1fr; gap: 3rem; padding: 4rem 1.5rem; }
+    section { padding: 5rem 1.5rem; }
+    .ambiance-grid { grid-template-columns: 1fr 1fr; }
+    .amb-card:first-child { grid-column: 1 / 3; grid-row: auto; }
+    .experience-grid, .reviews-grid { grid-template-columns: 1fr; }
+    .menu-panel.active { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 1.5rem; text-align: center; }
+    .footer-credit { text-align: center; }
+    .about-stats { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Salma's</a>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#visit">Visit</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Victoria Island · Lagos</p>
+    <h1 class="hero-title">Salma's <em>Authentic</em></h1>
+    <p class="hero-subtitle">Lebanese Cuisine</p>
+    <p class="hero-meta">Waterfront Dining <span>·</span> Ozumba Mbadiwe Avenue <span>·</span> Est. Lagos</p>
+    <a href="#menu" class="hero-cta">Explore the Menu</a>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual reveal">
+    <div class="about-img-frame">
+      <div class="amb-icon">🫒</div>
+      <div class="about-img-label">Authentic Flavours of Lebanon</div>
+    </div>
+    <div class="about-img-ornament">4.5★<br>Rating</div>
+  </div>
+  <div class="about-text">
+    <p class="section-label reveal">Our Story</p>
+    <h2 class="section-title reveal reveal-delay-1">Where the <em>Lagoon</em><br>Meets Lebanon</h2>
+    <div class="divider reveal reveal-delay-2"></div>
+    <p class="about-body reveal reveal-delay-2">
+      Nestled along the shimmering waterfront of Ozumba Mbadiwe Avenue in Victoria Island, Salma's Authentic Lebanese Cuisine brings the soul of Beirut to the heart of Lagos. Every dish is a tribute to centuries-old recipes — crafted with fresh ingredients, bold spices, and an unwavering love for tradition.
+    </p>
+    <p class="about-body reveal reveal-delay-3" style="margin-top:1rem;">
+      Whether you are seeking an intimate dinner for two or a vibrant evening with friends, our upscale yet cozy atmosphere — adorned with mosaic details and the gentle breeze of the lagoon — creates a setting that lingers in memory long after the last bite.
+    </p>
+    <div class="about-stats">
+      <div class="reveal reveal-delay-1">
+        <span class="stat-num">4.5★</span>
+        <span class="stat-label">Guest Rating</span>
+      </div>
+      <div class="reveal reveal-delay-2">
+        <span class="stat-num">2</span>
+        <span class="stat-label">Dining Spaces</span>
+      </div>
+      <div class="reveal reveal-delay-3">
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Authentic</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AMBIANCE -->
+<section id="ambiance">
+  <div class="ambiance-inner">
+    <p class="section-label reveal">The Atmosphere</p>
+    <h2 class="section-title reveal reveal-delay-1">Two Worlds,<br>One <em>Experience</em></h2>
+    <div class="divider reveal reveal-delay-1"></div>
+    <p class="reveal reveal-delay-2">Choose your setting — step inside our beautifully decorated interior, or breathe in the Lagos lagoon air from our scenic terrace.</p>
+    <div class="ambiance-grid reveal reveal-delay-2">
+      <div class="amb-card">
+        <div class="amb-bg amb-bg-1"></div>
+        <div class="amb-overlay"></div>
+        <div class="amb-icon">🌊</div>
+        <div class="amb-label">Lagoon Terrace<br><small style="font-size:0.7em;opacity:0.7;letter-spacing:0.15em;text-transform:uppercase;font-style:normal;">Outdoor · Poolside</small></div>
+      </div>
+      <div class="amb-card">
+        <div class="amb-bg amb-bg-2"></div>
+        <div class="amb-overlay"></div>
+        <div class="amb-icon">🪴</div>
+        <div class="amb-label">Garden Views</div>
+      </div>
+      <div class="amb-card">
+        <div class="amb-bg amb-bg-3"></div>
+        <div class="amb-overlay"></div>
+        <div class="amb-icon">✨</div>
+        <div class="amb-label">Mosaic Interiors</div>
+      </div>
+      <div class="amb-card">
+        <div class="amb-bg amb-bg-4"></div>
+        <div class="amb-overlay"></div>
+        <div class="amb-icon">🌙</div>
+        <div class="amb-label">Evening Shisha</div>
+      </div>
+      <div class="amb-card">
+        <div class="amb-bg amb-bg-5"></div>
+        <div class="amb-overlay"></div>
+        <div class="amb-icon">🍷</div>
+        <div class="amb-label">Wine & Cocktails</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header reveal">
+    <p class="section-label">The Menu</p>
+    <h2 class="section-title">A Feast for the <em>Senses</em></h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="menu-tabs reveal reveal-delay-1">
+    <button class="menu-tab active" onclick="switchTab(this, 'mezze')">Cold &amp; Hot Mezze</button>
+    <button class="menu-tab" onclick="switchTab(this, 'grills')">Grills &amp; Mains</button>
+    <button class="menu-tab" onclick="switchTab(this, 'seafood')">Seafood</button>
+    <button class="menu-tab" onclick="switchTab(this, 'desserts')">Desserts &amp; Drinks</button>
+  </div>
+
+  <div id="tab-mezze" class="menu-panel active reveal reveal-delay-2">
+    <div class="menu-item">
+      <div class="menu-item-header">
+        <span class="menu-item-name">Creamy Hummus</span>
+        <span class="menu-item-price">₦4,500</span>
+      </div>
+      <p class="menu-item-desc">Silky smooth chickpea dip blended with tahini, lemon, and extra virgin olive oil, served with warm pita.</p>
+      <span class="menu-item-tag">🌿 Vegetarian</span>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-header">
+        <span class="menu-item-name">Falafel</span>
+        <span class="menu-item-price">₦4,200</span>
+      </div>
+      <p class="menu-item-desc">Crispy golden fritters of blended herbs and chickpeas, served with garlic sauce and fresh salad.</p>
+      <span class="menu-item-tag">🌿 Vegetarian</span>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-header">
+        <span class="menu-item-name">Spicy Labneh</span>
+        <span class="menu-item-price">₦3,800</span>
+      </div>
+      <p class="menu-item-desc">Strained yoghurt seasoned with chilli flakes, fresh herbs, and a generous drizzle of olive oil.</p>
+      <span class="menu-item-tag">🌿 Vegetarian</span>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-header">
+        <span class="menu-item-name">Batata Harra</span>
+        <span class="menu-item-price">₦4,000</span>
+      </div>
+      <p class="menu-item-desc">Spiced fried potatoes tossed with red peppers, coriander, and garlic — a beloved Lebanese classic.</p>
+      <span class="menu-item-tag">🔥 Spicy</span>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-header">
+        <span class="menu-item-name">Mezze Platter (Cold)</span>
+        <span class="menu-item-price">₦9,500</span>
+      </div>
+      <p class="menu-item-desc">A curated selection of cold mezze for the table — hummus, labneh, tabbouleh, fattoush, and more.</p>
+      <span class="menu-item-tag">⭐ Signature</span>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-header">
+        <span class="menu-item-name">Mixed Hot Mezze</span>
+        <span class="menu-item-price">₦10,500</span>
+      </div>
+      <p class="menu-item-desc">A warm selection featuring falafel, batata harra, cheese rolls, and grilled halloumi.</p>
+      <span class="menu-item-tag">⭐ Signature</span>
+    </div>
+  </div>
+
+  <div id="tab-grills" class="menu-panel reveal">
+    <div class="menu-item">
+      <div class="menu-item-header">
+        <span class="menu-item-name">Mixed Meat Grill Platter</span>
+        <span class="menu-item-price">₦22,000</span>
+      </div>
+      <p class="menu-item-desc">An abundant sharing platter of kafta, shish tawook, lamb chops, and seekh kebab over fragrant rice.</p>
+      <span class="menu-item-tag">⭐ Chef's Pick</span>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-header">
+        <span class="menu-item-name">Shawarma (Wrap or Plate)</span>
+        <span class="menu-item-price">₦7,500</span>
+      </div>
+      <p class="menu-item-desc">Slow-roasted spiced chicken or beef, wrapped in soft flatbread with garlic sauce and pickles.</p>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-header">
+        <span class="menu-item-name">Shish Tawook</span>
+        <span class="menu-item-price">₦14,000</span>
+      </div>
+      <p class="menu-item-desc">Tender chicken cubes marinated in yoghurt, garlic, and lemon then flame-grilled to perfection.</p>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-header">
+        <span class="menu-item-name">Lamb Kafta</span>
+        <span class="menu-item-price">₦16,000</span>
+      </div>
+      <p class="menu-item-desc">Hand-seasoned ground lamb skewers grilled over open flame, served with flatbread and tomato salsa.</p>
+    </div>
+  </div>
+
+  <div id="tab-seafood" class="menu-panel reveal">
+    <div class="menu-item">
+      <div class="menu-item-header">
+        <span class="menu-item-name">Calamari</span>
+        <span class="menu-item-price">₦12,000</span>
+      </div>
+      <p class="menu-item-desc">Lightly battered and fried rings of fresh squid, served with tangy aioli and lemon wedges.</p>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-header">
+        <span class="menu-item-name">White Fish Sikh</span>
+        <span class="menu-item-price">₦18,500</span>
+      </div>
+      <p class="menu-item-desc">Freshly caught white fish seasoned with Mediterranean herbs, grilled and served with saffron rice.</p>
+      <span class="menu-item-tag">⭐ Seasonal</span>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-header">
+        <span class="menu-item-name">Grilled Prawns</span>
+        <span class="menu-item-price">₦21,000</span>
+      </div>
+      <p class="menu-item-desc">Jumbo prawns marinated in garlic butter and spices, grilled and served with Lebanese rice pilaf.</p>
+    </div>
+  </div>
+
+  <div id="tab-desserts" class="menu-panel reveal">
+    <div class="menu-item">
+      <div class="menu-item-header">
+        <span class="menu-item-name">Qatayef Bel Ashta</span>
+        <span class="menu-item-price">₦5,500</span>
+      </div>
+      <p class="menu-item-desc">Traditional Lebanese cream-filled pancakes drizzled with rose water syrup and crushed pistachios.</p>
+      <span class="menu-item-tag">⭐ Must Try</span>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-header">
+        <span class="menu-item-name">Baklava Selection</span>
+        <span class="menu-item-price">₦4,500</span>
+      </div>
+      <p class="menu-item-desc">Flaky layers of filo pastry filled with honey-soaked walnuts and pistachios.</p>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-header">
+        <span class="menu-item-name">Cocktails &amp; Wine</span>
+        <span class="menu-item-price">From ₦6,000</span>
+      </div>
+      <p class="menu-item-desc">A curated selection of Mediterranean-inspired cocktails, Lebanese wines, and classic spirits.</p>
+    </div>
+    <div class="menu-item">
+      <div class="menu-item-header">
+        <span class="menu-item-name">Shisha</span>
+        <span class="menu-item-price">From ₦12,000</span>
+      </div>
+      <p class="menu-item-desc">Premium flavoured shisha available on the outdoor terrace — the perfect lagoon evening companion.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="experience-inner">
+    <p class="section-label reveal">Why Salma's</p>
+    <h2 class="section-title reveal reveal-delay-1">An <em>Unforgettable</em> Evening</h2>
+    <div class="divider reveal reveal-delay-1"></div>
+    <div class="experience-grid">
+      <div class="exp-item reveal reveal-delay-1">
+        <span class="exp-icon">🫶</span>
+        <h3 class="exp-title">Exceptional Service</h3>
+        <p class="exp-body">Our team is consistently praised for warmth, deep menu knowledge, and attention to every detail — making every guest feel at home.</p>
+      </div>
+      <div class="exp-item reveal reveal-delay-2">
+        <span class="exp-icon">🌊</span>
+        <h3 class="exp-title">Waterfront Setting</h3>
+        <p class="exp-body">Dine overlooking the Lagos Lagoon from our outdoor terrace. A breathtaking backdrop for date nights and special celebrations.</p>
+      </div>
+      <div class="exp-item reveal reveal-delay-3">
+        <span class="exp-icon">🫒</span>
+        <h3 class="exp-title">Authentic Cuisine</h3>
+        <p class="exp-body">Every recipe honours Lebanese tradition. Fresh ingredients, generous portions, and masterfully seasoned dishes — every single time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-inner">
+    <div class="reviews-header">
+      <p class="section-label reveal">Guest Voices</p>
+      <h2 class="section-title reveal reveal-delay-1">What Our <em>Guests</em> Say</h2>
+      <div class="divider reveal reveal-delay-1"></div>
+      <div class="reveal reveal-delay-2">
+        <div class="rating-big">4.5</div>
+        <div class="stars">★★★★½</div>
+        <div class="rating-label">Based on verified guest reviews</div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card reveal reveal-delay-1">
+        <div class="review-quote">"</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">The food was absolutely divine — the mixed grill platter was enormous and so well-seasoned. The waterfront view made the whole experience magical.</p>
+        <span class="review-author">— Adaeze O., Lagos</span>
+      </div>
+      <div class="review-card reveal reveal-delay-2">
+        <div class="review-quote">"</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">The staff knew every dish on the menu and made excellent recommendations. Felt like genuine Lebanese hospitality right here in Victoria Island.</p>
+        <span class="review-author">— Emeka T., Abuja</span>
+      </div>
+      <div class="review-card reveal reveal-delay-3">
+        <div class="review-quote">"</div>
+        <div class="review-stars">★★★★½</div>
+        <p class="review-text">Perfect date night spot. The Qatayef Bel Ashta for dessert was a revelation. We will absolutely be back for the outdoor terrace at sunset.</p>
+        <span class="review-author">— Funmi & Dayo K.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit">
+  <div class="visit-info reveal">
+    <p class="section-label">Find Us</p>
+    <h2 class="section-title">Come <em>Dine</em> With Us</h2>
+    <div class="divider"></div>
+    <div class="info-block">
+      <p class="info-block-title">Address</p>
+      <p class="info-block-content">Ozumba Mbadiwe Avenue,<br>Victoria Island, Lagos, Nigeria</p>
+    </div>
+    <div class="info-block">
+      <p class="info-block-title">Hours</p>
+      <p class="info-block-content">
+        Monday – Friday: 12:00 PM – 11:00 PM<br>
+        Saturday &amp; Sunday: 11:00 AM – 12:00 AM
+      </p>
+    </div>
+    <div class="info-block">
+      <p class="info-block-title">Reservations &amp; Enquiries</p>
+      <p class="info-block-content">+234 (0) 800 000 0000<br>hello@salmaslagos.com</p>
+    </div>
+    <a href="mailto:hello@salmaslagos.com" class="reserve-btn">Reserve a Table</a>
+  </div>
+  <div class="visit-map-placeholder reveal reveal-delay-2">
+    <div class="map-label">
+      <span class="map-pin">📍</span>
+      <p class="map-text">Ozumba Mbadiwe Avenue<br>Victoria Island · Lagos</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Salma's Authentic Lebanese Cuisine</div>
+  <div class="footer-copy">
+    © 2025 Salma's · Victoria Island, Lagos<br>
+    <span style="color:rgba(138,127,116,0.5);font-size:0.6rem;">Crafted with passion for authentic flavours</span>
+  </div>
+  <div class="footer-credit">Made by <strong>Atlas Sync</strong></div>
+</footer>
+
+<script>
+  // Tab switching
+  function switchTab(btn, id) {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
